@@ -84,7 +84,11 @@ cc_library_headers {
     // contain actual exported headers. When capturing header files for
     // snapshot, only these two directories will be globbed.
     export_include_dirs: ["."],
-    cflags: ["-DEIGEN_MPL2_ONLY"],
+    cflags: [
+        "-DEIGEN_MPL2_ONLY",
+        // Disable Eigen internal debug assertions (eigen_assert). Safe for production builds and reduces binary bloat across consumers.
+        "-DEIGEN_NO_DEBUG",
+    ],
 
     vendor_available: true,
     host_supported: true,
